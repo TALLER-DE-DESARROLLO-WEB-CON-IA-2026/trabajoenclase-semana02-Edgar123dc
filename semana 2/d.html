@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEAPE - Rutas Turísticas del Perú</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold:#c9a227; --gold2:#d4a01a; --green:#0a2818; --green2:#1a5c3a;
+      --bg:#f8f5ee; --text:#1f2937; --muted:#6b7280; --white:#fff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    .section{padding:96px 0}
+    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,162,39,.25);background:rgba(201,162,39,.08);color:var(--gold);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    h1,h2,h3,h4{font-family:"Playfair Display",serif;margin:0}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:14px;transition:.25s}
+    .btn-gold{background:var(--gold);color:#fff}
+    .btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+    .btn-dark{background:#0a2818;color:#fff}
+    .btn-dark:hover{background:var(--green2);transform:translateY(-2px)}
+    .btn-outline{border:2px solid var(--green);color:var(--green);background:transparent}
+    .btn-outline:hover{background:var(--green);color:#fff}
+    .grid{display:grid;gap:24px}
+    .shadow{box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    .card{background:#fff;border-radius:28px;overflow:hidden}
+    .small{font-size:12px;color:var(--muted)}
+    .muted{color:var(--muted)}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,40,24,.96);backdrop-filter:blur(10px)}
+    .nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:42px;height:42px;border-radius:999px;background:var(--gold);display:grid;place-items:center;color:#fff;font-weight:800}
+    .brand-title{color:#fff;font-family:"Playfair Display",serif;font-size:28px;line-height:1}
+    .brand-sub{color:var(--gold);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+    .links{display:flex;align-items:center;gap:28px}
+    .links a{color:rgba(255,255,255,.8);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .links a:hover{color:var(--gold)}
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+    .hero .bg{position:absolute;inset:0}
+    .hero .bg img{width:100%;height:100%;object-fit:cover}
+    .overlay1,.overlay2{position:absolute;inset:0}
+    .overlay1{background:linear-gradient(to right, rgba(10,31,18,.9), rgba(10,31,18,.6), transparent)}
+    .overlay2{background:linear-gradient(to top, rgba(10,31,18,.8), transparent, rgba(10,31,18,.2))}
+    .hero .line{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),#e8c547,var(--gold))}
+    .hero .content{position:relative;padding:132px 0 80px;max-width:1200px;margin:0 auto;width:100%}
+    .hero h1{color:#fff;font-size:clamp(2.8rem,6vw,5rem);line-height:1.1;font-weight:800;max-width:780px}
+    .hero h1 span.gold{color:var(--gold);font-style:italic}
+    .hero p{color:rgba(255,255,255,.78);max-width:640px;font-size:18px;line-height:1.7}
+    .cta-row,.stat-row,.feature-grid,.route-grid,.test-grid,.contact-grid,.gallery-grid,.footer-grid{display:grid;gap:24px}
+    .cta-row{display:flex;flex-wrap:wrap;margin:34px 0 56px}
+    .stat-row{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+    .stat .num{font-family:"Playfair Display",serif;font-size:32px;font-weight:700;color:var(--gold)}
+    .stat .label{color:rgba(255,255,255,.6);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+    .float-tags{position:absolute;right:32px;bottom:64px;display:flex;flex-direction:column;gap:10px}
+    .tag{background:rgba(255,255,255,.10);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:600}
+    .routes{background:var(--bg)}
+    .section-head{text-align:center;margin-bottom:56px}
+    .section-head h2{font-size:clamp(2rem,4vw,3rem);color:#111;font-weight:700}
+    .section-head p{max-width:760px;margin:0 auto;color:var(--muted);line-height:1.7}
+    .route-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .route-card{border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);transition:.3s;display:flex;flex-direction:column}
+    .route-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.15)}
+    .route-card .img{position:relative;height:260px;overflow:hidden}
+    .route-card .img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+    .route-card:hover .img img{transform:scale(1.08)}
+    .badge{position:absolute;top:16px;left:16px;color:#fff;font-size:12px;font-weight:800;padding:8px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.08em}
+    .cam{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.3);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:8px}
+    .overlay-info{position:absolute;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+    .rating{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800}
+    .difficulty{display:inline-flex;align-items:center;gap:6px;color:#eee;font-size:12px}
+    .dot{width:8px;height:8px;border-radius:999px;display:inline-block}
+    .content{padding:24px;display:flex;flex-direction:column;flex:1}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+    .location{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+    .duration{display:flex;align-items:center;gap:6px;color:#9ca3af;font-size:12px}
+    .route-card h3{font-size:22px;color:#111}
+    .route-card .sub{font-size:12px;color:#9ca3af;margin-top:4px}
+    .route-card .desc{color:#6b7280;font-size:14px;line-height:1.65;margin:16px 0 20px;flex:1}
+    .highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+    .high{display:flex;gap:8px;font-size:12px;color:#6b7280;line-height:1.35}
+    .bullet{width:16px;height:16px;border-radius:999px;background:rgba(201,162,39,.15);flex:0 0 auto;display:grid;place-items:center;margin-top:2px}
+    .bullet span{width:6px;height:6px;border-radius:999px;background:var(--gold)}
+    .price-row{display:flex;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid #eee}
+    .price-row .from{font-size:12px;color:#9ca3af}
+    .price-row .price{font-family:"Playfair Display",serif;font-size:1.4rem;font-weight:700;color:var(--green2)}
+    .why,.contact{background:#fff}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;background:var(--bg);padding:24px;border-radius:24px}
+    .metrics .n{font-family:"Playfair Display",serif;font-size:1.8rem;font-weight:700;color:var(--green2);text-align:center}
+    .metrics .l{font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;text-align:center;margin-top:4px}
+    .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .feature{padding:20px;border-radius:20px;border:1px solid #eee;transition:.25s}
+    .feature:hover{border-color:rgba(201,162,39,.35);box-shadow:0 10px 22px rgba(0,0,0,.08)}
+    .icon-box{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px}
+    .feature h4{margin:0 0 8px;font-size:15px;font-family:Inter,sans-serif}
+    .feature p{margin:0;color:#6b7280;font-size:12px;line-height:1.6}
+    .gallery{background:var(--green)}
+    .gallery .section-head h2,.gallery .section-head p,.footer a,.footer p{color:#fff}
+    .gallery .section-head p{color:rgba(255,255,255,.62)}
+    .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}
+    .gallery-item{position:relative;overflow:hidden;border-radius:20px}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:.6s}
+    .gallery-item:hover img{transform:scale(1.08)}
+    .gallery-item .shade{position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.1), transparent);opacity:.65;transition:.2s}
+    .gallery-item:hover .shade{opacity:.8}
+    .gallery-item .txt{position:absolute;left:0;right:0;bottom:0;padding:16px;transform:translateY(6px);transition:.2s}
+    .gallery-item:hover .txt{transform:translateY(0)}
+    .gallery-item h4{color:#fff;font-size:18px}
+    .gallery-item .region{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:12px;margin-top:6px}
+    .span-2{grid-column:span 2}
+    .row-2{grid-row:span 2}
+    .banner{margin-top:64px;border-radius:28px;padding:32px;background:linear-gradient(90deg, rgba(201,162,39,.2), rgba(26,92,58,.2));border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .chips{display:flex;gap:14px;flex-wrap:wrap}
+    .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px 18px;color:#fff;font-size:14px;font-weight:600}
+    .test{background:var(--bg)}
+    .test-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .test-card{background:#fff;border-radius:28px;padding:32px;box-shadow:0 4px 10px rgba(0,0,0,.04);display:flex;flex-direction:column}
+    .stars{display:flex;gap:4px;margin:12px 0 16px;color:#f59e0b}
+    .quote{font-size:34px;line-height:1;color:rgba(201,162,39,.4)}
+    .route-tag{display:inline-block;background:rgba(201,162,39,.1);color:var(--gold);font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;margin:16px 0 20px;align-self:flex-start}
+    .author{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid #f0f0f0}
+    .avatar{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+    .rating-box{display:inline-flex;align-items:center;gap:16px;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:16px 28px;box-shadow:0 4px 10px rgba(0,0,0,.04);margin-top:48px}
+    .contact-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:48px}
+    .info{grid-column:span 2}
+    .formcol{grid-column:span 3}
+    .sticky{position:sticky;top:112px}
+    .contact-item{display:flex;align-items:flex-start;gap:16px;margin:20px 0}
+    .mini-icon{width:40px;height:40px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:var(--gold);font-weight:700}
+    .hours{background:var(--bg);border-radius:20px;padding:20px;margin-top:24px}
+    .hours .row{display:flex;justify-content:space-between;font-size:12px;color:#6b7280;margin-top:8px}
+    .hours .row span:last-child{font-weight:600}
+    .form{background:var(--bg);border-radius:28px;padding:32px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;margin-bottom:8px}
+    input,select,textarea{width:100%;padding:14px 16px;border:1px solid #e5e7eb;border-radius:14px;font:inherit;background:#fff;color:#111;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.15)}
+    textarea{resize:none}
+    .footer{background:#061810;color:#fff}
+    .footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}
+    .footer .brand-title{font-size:30px}
+    .footer .brand-sub{color:var(--gold)}
+    .socials{display:flex;gap:12px;margin:24px 0}
+    .social{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;color:rgba(255,255,255,.6)}
+    .footer h4{font-family:Inter,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 16px}
+    .footer ul{list-style:none;padding:0;margin:0}
+    .footer li{margin:10px 0}
+    .bottom{border-top:1px solid rgba(201,162,39,.35);padding:24px 0;color:rgba(255,255,255,.3);font-size:12px}
+    .bottom .row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .bottom .links{gap:18px}
+    .bottom .links a{color:rgba(255,255,255,.3);font-size:12px;text-transform:none;letter-spacing:0}
+    .mobile-toggle{display:none}
+    .mobile-links{display:none}
+    @media (max-width: 980px){
+      .links,.float-tags{display:none}
+      .mobile-toggle{display:block;background:none;border:0;color:#fff;font-size:28px}
+      .route-grid,.why-grid,.test-grid,.contact-grid,.footer-grid{grid-template-columns:1fr}
+      .feature-grid,.gallery-grid,.form-grid,.stat-row{grid-template-columns:1fr 1fr}
+      .info,.formcol{grid-column:auto}
+      .gallery-grid{grid-auto-rows:180px}
+      .hero h1{font-size:clamp(2.4rem,7vw,4rem)}
+      .banner,.contact-grid,.bottom .row{flex-direction:column;align-items:flex-start}
+      .cta-row{gap:12px}
+    }
+    @media (max-width: 640px){
+      .container{padding:0 16px}
+      .section{padding:72px 0}
+      .feature-grid,.gallery-grid,.form-grid,.stat-row{grid-template-columns:1fr}
+      .highlights{grid-template-columns:1fr}
+      .span-2,.row-2{grid-column:auto;grid-row:auto}
+      .hero .content{padding:120px 0 60px}
+      .hero p{font-size:16px}
+      .cta-row .btn{width:100%;justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container wrap">
+      <a class="brand" href="#inicio">
+        <div class="logo">⛰</div>
+        <div>
+          <div class="brand-title">VEAPE</div>
+          <div class="brand-sub">Rutas Turísticas del Perú</div>
+        </div>
+      </a>
+      <nav class="links">
+        <a href="#inicio">Inicio</a>
+        <a href="#rutas">Rutas</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-gold" href="#contacto" style="padding:10px 20px;font-size:13px">Reservar Ahora</a>
+      </nav>
+      <button class="mobile-toggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="bg">
+        <img src="https://images.unsplash.com/photo-1720788813578-91dff909937a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920" alt="Machu Picchu - Perú">
+        <div class="overlay1"></div>
+        <div class="overlay2"></div>
+      </div>
+      <div class="line"></div>
+      <div class="content container">
+        <div class="pill">★ Agencia Premium · Desde 2024</div>
+        <h1>Descubre la <span class="gold">Magia del Perú</span><br>Como Nunca Antes</h1>
+        <p>Rutas turísticas exclusivas diseñadas por expertos. Desde la majestuosidad de Machu Picchu hasta la inmensidad de la Amazonía — vivimos el Perú contigo.</p>
+        <div class="cta-row">
+          <a href="#rutas" class="btn btn-gold">🧭 Explorar Rutas</a>
+          <a href="#nosotros" class="btn" style="background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);color:#fff">▶ Ver Video</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="num">15+</div><div class="label">Rutas Exclusivas</div></div>
+          <div class="stat"><div class="num">5,000+</div><div class="label">Viajeros Felices</div></div>
+          <div class="stat"><div class="num">4.9★</div><div class="label">Calificación</div></div>
+        </div>
+      </div>
+      <div class="float-tags">
+        <div class="tag">📍 Machu Picchu</div>
+        <div class="tag" style="margin-left:24px">📍 Cusco</div>
+        <div class="tag">📍 Amazonía</div>
+        <div class="tag" style="margin-left:24px">📍 Titicaca</div>
+      </div>
+    </section>
+
+    <section class="section routes" id="rutas">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill">Experiencias 2025 · 2026</div>
+          <h2>Nuestras Rutas Turísticas</h2>
+          <p>Cada ruta es una obra maestra. Experiencias auténticas y personalizadas que conectan al viajero con la esencia cultural, histórica y natural del Perú.</p>
+        </div>
+
+        <div class="route-grid">
+          <article class="route-card">
+            <div class="img">
+              <img src="https://images.unsplash.com/photo-1720788813578-91dff909937a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Machu Picchu">
+              <div class="badge" style="background:#1a5c3a">⭐ Más Popular</div>
+              <div class="cam">📷</div>
+              <div class="overlay-info"><div class="rating">★ 4.9 <span style="color:#6b7280;font-weight:500">(342)</span></div><div class="difficulty"><span class="dot" style="background:#f59e0b"></span>Moderado</div></div>
+            </div>
+            <div class="content">
+              <div class="meta"><div class="location">📍 Cusco — Valle Sagrado</div><div class="duration">🕒 4 días / 3 noches</div></div>
+              <h3>Machu Picchu Imperial</h3><div class="sub">La Maravilla del Mundo Inca</div>
+              <p class="desc">Descubre la majestuosa ciudadela inca reconocida como una de las Siete Maravillas del Mundo Moderno. Un viaje al corazón del Imperio del Sol.</p>
+              <div class="highlights">
+                <div class="high"><span class="bullet"><span></span></span>Tren Panorámico Vistadome</div>
+                <div class="high"><span class="bullet"><span></span></span>Guía experto certificado</div>
+                <div class="high"><span class="bullet"><span></span></span>Amanecer desde la Puerta del Sol</div>
+                <div class="high"><span class="bullet"><span></span></span>Pueblos andinos tradicionales</div>
+              </div>
+              <div class="price-row"><div><div class="from">Desde</div><div class="price">USD 890</div></div><a class="btn btn-dark" href="#contacto" style="padding:10px 18px">Ver Ruta</a></div>
+            </div>
+          </article>
+
+          <article class="route-card">
+            <div class="img">
+              <img src="https://images.unsplash.com/photo-1760726383180-9acefa774e8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Cusco Colonial">
+              <div class="badge" style="background:#d97706">🏛️ Cultural</div><div class="cam">📷</div>
+              <div class="overlay-info"><div class="rating">★ 4.8 <span style="color:#6b7280;font-weight:500">(218)</span></div><div class="difficulty"><span class="dot" style="background:#f59e0b"></span>Fácil</div></div>
+            </div>
+            <div class="content">
+              <div class="meta"><div class="location">📍 Cusco — Ciudad Imperial</div><div class="duration">🕒 3 días / 2 noches</div></div>
+              <h3>Tesoros del Cusco Colonial</h3><div class="sub">Capital del Imperio Inca</div>
+              <p class="desc">Explora la antigua capital del Imperio Inca, Patrimonio de la Humanidad UNESCO, con su fascinante mezcla de arquitectura colonial y andina.</p>
+              <div class="highlights">
+                <div class="high"><span class="bullet"><span></span></span>Tour Plaza de Armas y Catedral</div>
+                <div class="high"><span class="bullet"><span></span></span>Fortaleza de Sacsayhuamán</div>
+                <div class="high"><span class="bullet"><span></span></span>Mercado de San Pedro</div>
+                <div class="high"><span class="bullet"><span></span></span>Gastronomía cusqueña típica</div>
+              </div>
+              <div class="price-row"><div><div class="from">Desde</div><div class="price">USD 620</div></div><a class="btn btn-dark" href="#contacto" style="padding:10px 18px">Ver Ruta</a></div>
+            </div>
+          </article>
+
+          <article class="route-card">
+            <div class="img">
+              <img src="https://images.unsplash.com/photo-1536705284215-000a0c2f0406?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Lago Titicaca">
+              <div class="cam">📷</div>
+              <div class="overlay-info"><div class="rating">★ 4.7 <span style="color:#6b7280;font-weight:500">(196)</span></div><div class="difficulty"><span class="dot" style="background:#f59e0b"></span>Fácil</div></div>
+            </div>
+            <div class="content">
+              <div class="meta"><div class="location">📍 Puno — Altiplano</div><div class="duration">🕒 3 días / 2 noches</div></div>
+              <h3>Lago Titicaca Místico</h3><div class="sub">El Lago Sagrado de los Andes</div>
+              <p class="desc">Navega por el lago navegable más alto del mundo. Conoce las islas flotantes de los Uros y sumérgete en la cultura milenaria del altiplano.</p>
+              <div class="highlights">
+                <div class="high"><span class="bullet"><span></span></span>Islas Flotantes de los Uros</div>
+                <div class="high"><span class="bullet"><span></span></span>Isla Taquile y textilería</div>
+                <div class="high"><span class="bullet"><span></span></span>Homestay con familias locales</div>
+                <div class="high"><span class="bullet"><span></span></span>Rituales andinos ancestrales</div>
+              </div>
+              <div class="price-row"><div><div class="from">Desde</div><div class="price">USD 540</div></div><a class="btn btn-dark" href="#contacto" style="padding:10px 18px">Ver Ruta</a></div>
+            </div>
+          </article>
+
+          <article class="route-card">
+            <div class="img">
+              <img src="https://images.unsplash.com/photo-1703778544732-dc5ad0cc2ea2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Amazonía">
+              <div class="badge" style="background:#166534">🌿 Eco-Turismo</div><div class="cam">📷</div>
+              <div class="overlay-info"><div class="rating">★ 4.8 <span style="color:#6b7280;font-weight:500">(174)</span></div><div class="difficulty"><span class="dot" style="background:#f59e0b"></span>Moderado</div></div>
+            </div>
+            <div class="content">
+              <div class="meta"><div class="location">📍 Iquitos — Amazonas</div><div class="duration">🕒 5 días / 4 noches</div></div>
+              <h3>Aventura Amazónica</h3><div class="sub">El Pulmón del Planeta</div>
+              <p class="desc">Sumérgete en la selva amazónica peruana, hogar de la mayor biodiversidad del planeta. Una experiencia que transforma la perspectiva de vida.</p>
+              <div class="highlights">
+                <div class="high"><span class="bullet"><span></span></span>Lodge en la selva profunda</div>
+                <div class="high"><span class="bullet"><span></span></span>Avistamiento de delfines rosados</div>
+                <div class="high"><span class="bullet"><span></span></span>Caminatas nocturnas guiadas</div>
+                <div class="high"><span class="bullet"><span></span></span>Comunidades nativas ancestrales</div>
+              </div>
+              <div class="price-row"><div><div class="from">Desde</div><div class="price">USD 1,150</div></div><a class="btn btn-dark" href="#contacto" style="padding:10px 18px">Ver Ruta</a></div>
+            </div>
+          </article>
+
+          <article class="route-card">
+            <div class="img">
+              <img src="https://images.unsplash.com/photo-1637406597898-56cc25896b41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Líneas de Nazca">
+              <div class="cam">📷</div>
+              <div class="overlay-info"><div class="rating">★ 4.6 <span style="color:#6b7280;font-weight:500">(143)</span></div><div class="difficulty"><span class="dot" style="background:#f59e0b"></span>Fácil</div></div>
+            </div>
+            <div class="content">
+              <div class="meta"><div class="location">📍 Ica — Nazca</div><div class="duration">🕒 2 días / 1 noche</div></div>
+              <h3>Líneas de Nazca</h3><div class="sub">Misterio en el Desierto</div>
+              <p class="desc">Sobrevuela las enigmáticas Líneas de Nazca desde una avioneta y descubre uno de los mayores misterios arqueológicos de la humanidad.</p>
+              <div class="highlights">
+                <div class="high"><span class="bullet"><span></span></span>Vuelo en avioneta panorámica</div>
+                <div class="high"><span class="bullet"><span></span></span>Mirador de Las Líneas</div>
+                <div class="high"><span class="bullet"><span></span></span>Cementerio de Chauchilla</div>
+                <div class="high"><span class="bullet"><span></span></span>Museo Antonini Nazca</div>
+              </div>
+              <div class="price-row"><div><div class="from">Desde</div><div class="price">USD 380</div></div><a class="btn btn-dark" href="#contacto" style="padding:10px 18px">Ver Ruta</a></div>
+            </div>
+          </article>
+
+          <article class="route-card">
+            <div class="img">
+              <img src="https://images.unsplash.com/photo-1777198498604-a924324d1eb2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Lima Gastronómica">
+              <div class="badge" style="background:#e11d48">🍽️ Gourmet</div><div class="cam">📷</div>
+              <div class="overlay-info"><div class="rating">★ 4.7 <span style="color:#6b7280;font-weight:500">(187)</span></div><div class="difficulty"><span class="dot" style="background:#f59e0b"></span>Fácil</div></div>
+            </div>
+            <div class="content">
+              <div class="meta"><div class="location">📍 Lima — Costa Verde</div><div class="duration">🕒 2 días / 1 noche</div></div>
+              <h3>Lima Gastronómica</h3><div class="sub">Capital Culinaria de América</div>
+              <p class="desc">Lima, elegida como una de las mejores ciudades gastronómicas del mundo. Tours culinarios exclusivos, mercados y restaurantes de clase mundial.</p>
+              <div class="highlights">
+                <div class="high"><span class="bullet"><span></span></span>Tour gastronómico en Miraflores</div>
+                <div class="high"><span class="bullet"><span></span></span>Mercado Surquillo Premium</div>
+                <div class="high"><span class="bullet"><span></span></span>Clase de cocina peruana</div>
+                <div class="high"><span class="bullet"><span></span></span>Circuito Mágico del Agua</div>
+              </div>
+              <div class="price-row"><div><div class="from">Desde</div><div class="price">USD 290</div></div><a class="btn btn-dark" href="#contacto" style="padding:10px 18px">Ver Ruta</a></div>
+            </div>
+          </article>
+        </div>
+        <div style="text-align:center;margin-top:48px"><a class="btn btn-outline" href="#contacto">👥 Solicitar Ruta Personalizada</a></div>
+      </div>
+    </section>
+
+    <section class="section why" id="nosotros">
+      <div class="container">
+        <div class="why-grid">
+          <div>
+            <div class="pill">¿Por qué elegirnos?</div>
+            <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.2;color:#111;margin-top:18px">La diferencia está en <span style="color:var(--gold);font-style:italic">los detalles</span></h2>
+            <p class="muted" style="line-height:1.75;margin:22px 0 32px;font-size:16px">En VEAPE no vendemos viajes, creamos memorias. Desde 2024 hemos llevado a miles de viajeros a descubrir el Perú auténtico, con experiencias que van más allá del tour estándar.</p>
+            <div class="metrics">
+              <div><div class="n">5,000+</div><div class="l">Viajeros</div></div>
+              <div><div class="n">98%</div><div class="l">Satisfacción</div></div>
+              <div><div class="n">15+</div><div class="l">Destinos</div></div>
+            </div>
+          </div>
+          <div class="feature-grid">
+            <div class="feature"><div class="icon-box" style="background:rgba(201,162,39,.09);color:var(--gold)">🏅</div><h4>Guías Certificados</h4><p>Nuestros guías son expertos certificados con profundo conocimiento histórico, cultural y ambiental del Perú.</p></div>
+            <div class="feature"><div class="icon-box" style="background:rgba(26,92,58,.09);color:var(--green2)">🛡️</div><h4>Seguridad Garantizada</h4><p>Protocolos de seguridad en todos los destinos. Equipos de emergencia y seguros de viaje incluidos.</p></div>
+            <div class="feature"><div class="icon-box" style="background:rgba(201,162,39,.09);color:var(--gold)">🤝</div><h4>Turismo Responsable</h4><p>Trabajamos con comunidades locales, preservando culturas ancestrales y generando impacto social positivo.</p></div>
+            <div class="feature"><div class="icon-box" style="background:rgba(26,92,58,.09);color:var(--green2)">🌿</div><h4>Eco-Consciente</h4><p>Comprometidos con la conservación del patrimonio natural. Rutas de bajo impacto ambiental certificadas.</p></div>
+            <div class="feature"><div class="icon-box" style="background:rgba(201,162,39,.09);color:var(--gold)">🗺️</div><h4>Rutas Exclusivas</h4><p>Acceso a rutas y sitios únicos que no encontrarás en agencias convencionales. Experiencias irrepetibles.</p></div>
+            <div class="feature"><div class="icon-box" style="background:rgba(26,92,58,.09);color:var(--green2)">🕒</div><h4>Atención 24/7</h4><p>Soporte permanente durante todo tu viaje. Un asesor dedicado para ti, disponible cualquier hora.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="destinos">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill" style="background:rgba(201,162,39,.18);border-color:rgba(201,162,39,.3)">Galería de Destinos</div>
+          <h2>El Perú que <span style="color:var(--gold);font-style:italic">te espera</span></h2>
+          <p>Biodiversidad, historia milenaria y cultura viva. El Perú es uno de los destinos más fascinantes del planeta — y nosotros te lo mostramos todo.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item span-2 row-2"><img src="https://images.unsplash.com/photo-1720788813578-91dff909937a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Machu Picchu"><div class="shade"></div><div class="txt"><h4>Machu Picchu</h4><div class="region">📍 Cusco</div></div></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1760726383180-9acefa774e8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Cusco Colonial"><div class="shade"></div><div class="txt"><h4>Cusco Colonial</h4><div class="region">📍 Cusco</div></div></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1703778544732-dc5ad0cc2ea2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Amazonía"><div class="shade"></div><div class="txt"><h4>Amazonía</h4><div class="region">📍 Loreto</div></div></div>
+          <div class="gallery-item span-2"><img src="https://images.unsplash.com/photo-1568684333891-6d0e470ac0c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Montaña de Colores"><div class="shade"></div><div class="txt"><h4>Montaña de Colores</h4><div class="region">📍 Cusco</div></div></div>
+          <div class="gallery-item row-2"><img src="https://images.unsplash.com/photo-1536705284215-000a0c2f0406?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Lago Titicaca"><div class="shade"></div><div class="txt"><h4>Lago Titicaca</h4><div class="region">📍 Puno</div></div></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1637406597898-56cc25896b41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Líneas de Nazca"><div class="shade"></div><div class="txt"><h4>Líneas de Nazca</h4><div class="region">📍 Ica</div></div></div>
+        </div>
+        <div class="banner">
+          <div>
+            <h3 style="color:#fff;font-size:1.5rem">🗺️ Rutas por todo el Perú</h3>
+            <p style="color:rgba(255,255,255,.62);margin:10px 0 0">Costa, Sierra y Selva — diseñamos tu itinerario perfecto en las 3 regiones naturales.</p>
+          </div>
+          <div class="chips">
+            <div class="chip">🏔️ Sierra</div>
+            <div class="chip">🌊 Costa</div>
+            <div class="chip">🌿 Selva</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section test">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill">Testimonios Reales · 2025</div>
+          <h2>Lo que dicen nuestros viajeros</h2>
+          <p>Más de 5,000 viajeros han confiado en VEAPE. Sus experiencias son nuestra mayor recompensa.</p>
+        </div>
+        <div class="test-grid">
+          <article class="test-card">
+            <div class="quote">❝</div>
+            <div class="stars">★★★★★</div>
+            <p class="muted" style="line-height:1.75">“Una experiencia que cambió mi vida. El guía nos explicó cada detalle con una pasión increíble. Ver el amanecer desde la Puerta del Sol es algo que no olvidaré jamás. VEAPE hace todo perfecto.”</p>
+            <div class="route-tag">📍 Machu Picchu Imperial</div>
+            <div class="author"><div class="avatar" style="background:#c9a227">AV</div><div><div style="font-weight:700">Andrés Valcárcel</div><div class="small">Lima, Perú</div></div></div>
+          </article>
+          <article class="test-card">
+            <div class="quote">❝</div>
+            <div class="stars">★★★★★</div>
+            <p class="muted" style="line-height:1.75">“Dormir en las islas flotantes de los Uros fue mágico. La organización de VEAPE fue impecable: alojamiento, comida, transporte. Todo con un sello de autenticidad que pocas agencias logran.”</p>
+            <div class="route-tag">📍 Lago Titicaca Místico</div>
+            <div class="author"><div class="avatar" style="background:#1a5c3a">SM</div><div><div style="font-weight:700">Sophie Marchand</div><div class="small">París, Francia</div></div></div>
+          </article>
+          <article class="test-card">
+            <div class="quote">❝</div>
+            <div class="stars">★★★★★</div>
+            <p class="muted" style="line-height:1.75">“Ver delfines rosados en el Amazonas con nuestros hijos fue el mejor regalo que pudimos darles. VEAPE pensó en cada detalle para hacer el viaje familiar seguro, divertido e inolvidable.”</p>
+            <div class="route-tag">📍 Aventura Amazónica</div>
+            <div class="author"><div class="avatar" style="background:#c9a227">CF</div><div><div style="font-weight:700">Carlos & María Fuentes</div><div class="small">Bogotá, Colombia</div></div></div>
+          </article>
+        </div>
+        <div style="text-align:center">
+          <div class="rating-box">
+            <div style="color:#f59e0b;font-size:20px">★★★★★</div>
+            <span style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700">4.9/5</span>
+            <span class="muted">· Basado en +800 reseñas verificadas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contacto">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill">Contacto · Asesoría Gratuita</div>
+          <h2>¿Listo para tu próxima <span style="color:var(--gold);font-style:italic">aventura?</span></h2>
+          <p>Nuestros asesores de viaje están listos para crear el itinerario perfecto adaptado a tus sueños y presupuesto.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="info">
+            <div class="sticky">
+              <h3 style="font-size:1.4rem;color:#111;margin-bottom:24px">Hablemos sobre tu viaje</h3>
+              <div class="contact-item"><div class="mini-icon">☎</div><div><div class="small">Teléfono / WhatsApp</div><div style="font-weight:700;color:#111;font-size:14px">+51 999 888 777</div></div></div>
+              <div class="contact-item"><div class="mini-icon">✉</div><div><div class="small">Correo Electrónico</div><div style="font-weight:700;color:#111;font-size:14px">contacto@veape.com</div></div></div>
+              <div class="contact-item"><div class="mini-icon">📍</div><div><div class="small">Oficinas</div><div style="font-weight:700;color:#111;font-size:14px">Lima & Cusco, Perú</div></div></div>
+              <div>
+                <div class="small" style="margin:24px 0 14px;letter-spacing:.12em">Síguenos</div>
+                <div style="display:flex;gap:12px">
+                  <div class="social" title="@veape.peru">IG</div>
+                  <div class="social" title="VEAPE Turismo">FB</div>
+                  <div class="social" title="VEAPE TV">YT</div>
+                </div>
+              </div>
+              <div class="hours">
+                <div style="font-weight:700;color:#111;margin-bottom:8px">Horario de Atención</div>
+                <div class="row"><span>Lunes – Viernes</span><span>9:00 AM – 7:00 PM</span></div>
+                <div class="row"><span>Sábados</span><span>9:00 AM – 2:00 PM</span></div>
+                <div class="row"><span>Emergencias</span><span style="color:var(--green2)">24 / 7</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="formcol">
+            <form class="form">
+              <div class="form-grid">
+                <div>
+                  <label>Nombre completo *</label>
+                  <input type="text" placeholder="Tu nombre">
+                </div>
+                <div>
+                  <label>Teléfono / WhatsApp</label>
+                  <input type="tel" placeholder="+51 000 000 000">
+                </div>
+              </div>
+              <div style="height:18px"></div>
+              <div>
+                <label>Correo electrónico *</label>
+                <input type="email" placeholder="tu@correo.com">
+              </div>
+              <div style="height:18px"></div>
+              <div>
+                <label>Ruta de interés</label>
+                <select>
+                  <option value="">Selecciona una ruta...</option>
+                  <option>Machu Picchu Imperial</option>
+                  <option>Tesoros del Cusco Colonial</option>
+                  <option>Lago Titicaca Místico</option>
+                  <option>Aventura Amazónica</option>
+                  <option>Líneas de Nazca</option>
+                  <option>Lima Gastronómica</option>
+                  <option>Ruta Personalizada</option>
+                </select>
+              </div>
+              <div style="height:18px"></div>
+              <div>
+                <label>Cuéntanos sobre tu viaje ideal</label>
+                <textarea rows="4" placeholder="N° de viajeros, fechas aproximadas, preferencias especiales..."></textarea>
+              </div>
+              <div style="height:18px"></div>
+              <a class="btn btn-dark" href="#" style="width:100%;justify-content:center;border-radius:16px">✉ Enviar Consulta Gratuita</a>
+              <p style="text-align:center;color:#9ca3af;font-size:12px;margin-top:14px">🔒 Tu información es confidencial. Respuesta garantizada en menos de 2 horas.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section" style="padding:64px 0 0">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:18px">
+            <div class="logo" style="width:48px;height:48px">⛰</div>
+            <div>
+              <div class="brand-title">VEAPE</div>
+              <div class="brand-sub">Rutas Turísticas del Perú</div>
+            </div>
+          </div>
+          <p style="max-width:360px;color:rgba(255,255,255,.5);line-height:1.7">Creamos experiencias turísticas únicas en el Perú, conectando viajeros con la riqueza cultural, histórica y natural del país.</p>
+          <div class="socials">
+            <a class="social" href="#">IG</a><a class="social" href="#">FB</a><a class="social" href="#">YT</a>
+          </div>
+          <div style="display:grid;gap:8px">
+            <a href="mailto:contacto@veape.com" style="color:rgba(255,255,255,.5);font-size:12px">✉ contacto@veape.com</a>
+            <a href="tel:+51999888777" style="color:rgba(255,255,255,.5);font-size:12px">☎ +51 999 888 777</a>
+          </div>
+        </div>
+        <div>
+          <h4>Rutas Turísticas</h4>
+          <ul>
+            <li><a href="#rutas">Machu Picchu Imperial</a></li>
+            <li><a href="#rutas">Cusco Colonial</a></li>
+            <li><a href="#rutas">Lago Titicaca</a></li>
+            <li><a href="#rutas">Aventura Amazónica</a></li>
+            <li><a href="#rutas">Líneas de Nazca</a></li>
+            <li><a href="#rutas">Lima Gastronómica</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#nosotros">Sobre VEAPE</a></li>
+            <li><a href="#nosotros">Nuestro Equipo</a></li>
+            <li><a href="#nosotros">Responsabilidad Social</a></li>
+            <li><a href="#nosotros">Turismo Sostenible</a></li>
+            <li><a href="#nosotros">Trabaja con Nosotros</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Viajeros</h4>
+          <ul>
+            <li><a href="#contacto">Preguntas Frecuentes</a></li>
+            <li><a href="#contacto">Términos y Condiciones</a></li>
+            <li><a href="#contacto">Política de Cancelación</a></li>
+            <li><a href="#contacto">Seguros de Viaje</a></li>
+            <li><a href="#contacto">Blog de Viajes</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="container row">
+        <div>© 2026 VEAPE — Rutas Turísticas del Perú. Todos los derechos reservados.</div>
+        <div>Hecho con <span style="color:var(--gold)">♥</span> para los amantes del Perú</div>
+        <div class="links" style="display:flex;gap:18px"><a href="#">Privacidad</a><a href="#">Cookies</a><a href="#">Términos</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

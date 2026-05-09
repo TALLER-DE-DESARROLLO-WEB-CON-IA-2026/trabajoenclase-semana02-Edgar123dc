@@ -1,0 +1,5 @@
+PROMPT:
+	Contexto: Que actue como diseñador de marketinkg con experiencia de más de 9 años.
+	Tarea: Creación de un pagina web acerca delas rutas turisticas del Perú,con imagenes de referencia y que sea muy visual y didactico de una empresesa nombrada VEAPE.
+	Formato: Uso del HTML (Linux) de aproximademente de 20 lineas para el desarrollo web.
+	Restricciones: No considerar los años 2023 para abajo
